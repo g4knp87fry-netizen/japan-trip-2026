@@ -33,20 +33,20 @@ table{width:100%;border-collapse:collapse;font-size:.78rem}th,td{border:1.5px so
 </style></head><body>
 <nav><a href="#home">首頁</a><a href="#flights">航班</a><a href="#hotels">住宿</a><a href="#itinerary">行程</a><a href="#todo">待辦</a></nav>
 <main>
-<section id="home" class="card" style="text-align:center"><h1>2026 冬日日本行</h1><p style="opacity:.8">日光・長野・東京</p><div class="countdown" id="countdown">出發倒數計算中...</div><p>12/09 成田 → 12/21 返台</p></section>
-<section id="flights" class="card"><h2>航班</h2><p>去程 12/09 Peach MM620 桃園00:55→成田06:30（座位 6F/6E）</p><p>回程 12/21 Peach MM627 成田22:05→桃園00:50+1</p></section>
+<section id="home" class="card" style="text-align:center"><h1>2026 冬日日本行</h1><p style="opacity:.8">日光・長野・東京</p><div class="countdown" id="countdown">出發倒數計算中...</div><p>12/09 抵達成田 → 12/22 凌晨返台</p></section>
+<section id="flights" class="card"><h2>航班</h2><p>去程 12/09 Peach MM620 桃園 T1 02:25 → 成田 T1 06:30（座位 6F/6E）</p><p>回程 12/21 Peach MM627 成田 T1 22:05 → 桃園 T1 12/22 01:25</p></section>
 <section id="hotels" class="card"><h2>住宿一覽</h2>
 <div class="hotel-item"><strong>日光中禪寺湖溫泉 ホテル花庵</strong><br>
 12/09（三）～12/11（五）・2 晚<br>
 スタンダードツイン（禁煙）・素泊まり（不含餐）<br>
-預約編號：BNH202612090040rkt<br>
+
 〒321-1661 日光市中宮祠2480<br>
 TEL 0288-51-0105</div>
 <div class="hotel-item"><strong>Hotel Cypress Karuizawa（賽普拉斯輕井澤）</strong><br>
 12/11（五）～12/12（六）・1 晚<br>
 標準雙床房（禁菸）・不含餐<br>
-預訂號碼：IK1732548303<br>
-驗證碼：824EFE4ED52D31B<br>
+
+
 預計到達：18:00（入住15:00～23:00／退房～10:00）<br>
 〒389-0104 長野縣北佐久郡輕井澤町輕井澤東287-1<br>
 TEL +81-267-42-0011<br>
@@ -54,12 +54,12 @@ TEL +81-267-42-0011<br>
 <div class="hotel-item"><strong>東橫INN 長野站善光寺口</strong><br>
 12/12（六）～12/15（二）・3 晚<br>
 雙人房（禁菸）・含早餐<br>
-確認碼：5554318868<br>
+
 Minami-ishidou-cho 1315-8, 長野</div>
 <div class="hotel-item"><strong>Super Hotel 東京錦糸町站前</strong><br>
 12/15（二）～12/21（一）・6 晚<br>
 經濟雙人房・含早餐<br>
-確認碼：6083964708<br>
+
 墨田區錦糸町 1-4-12</div>
 </section>
 <section id="itinerary" class="card"><h2>每日行程</h2>
@@ -96,7 +96,7 @@ Minami-ishidou-cho 1315-8, 長野</div>
 <li><input type="checkbox" id="t11"><label for="t11">下載 PokéPark KANTO 官方 App（取號碼牌／看等候）</label></li>
 <li><input type="checkbox" id="t12"><label for="t12">預訂12/15 かがやき指定席（約11:12）</label></li>
 <li><input type="checkbox" id="t13"><label for="t13">購買 SNOW MONKEY PASS（長電版・12/13）</label></li>
-<li><input type="checkbox" id="t14"><label for="t14">確認東京廣域周遊券取票方式（成田）</label></li>
+<li><input type="checkbox" id="t14"><label for="t14">備妥兩人護照正本及 JR 訂位資料，成田 T1 B1 護照讀取式指定席售票機 06:30 開放</label></li>
 </ul></section>
 <footer>2026 冬日日本行</footer></main>
 <script>
@@ -105,9 +105,9 @@ Promise.all(Array.from({length:13},(_,i)=>fetch('days/day'+i+'.html').then(r=>r.
   var root=document.getElementById('days-root');
   var html=htmls.join('');
   if(root && html.replace(/\s/g,'')) root.outerHTML=html;
-  else if(root) root.innerHTML='<p>部分行程載入中。完整備份：<a href="https://cdn.jsdelivr.net/gh/g4knp87fry-netizen/japan-trip-2026@7206e3a/index.html">開啟</a></p>';
+  else if(root) root.innerHTML='<p>部分行程暫未載入，請重新整理頁面。</p>';
 });
-function updateCountdown(){const t=new Date('2026-12-09T00:55:00+08:00');const n=new Date();const d=t-n;if(d<=0){document.getElementById('countdown').textContent='旅程進行中';return}const days=Math.floor(d/(1000*60*60*24));const hours=Math.floor((d%(1000*60*60*24))/(1000*60*60));document.getElementById('countdown').textContent='距離出發還有 '+days+' 天 '+hours+' 小時'}
+function updateCountdown(){const t=new Date('2026-12-09T02:25:00+08:00');const n=new Date();const d=t-n;if(d<=0){document.getElementById('countdown').textContent='旅程進行中';return}const days=Math.floor(d/(1000*60*60*24));const hours=Math.floor((d%(1000*60*60*24))/(1000*60*60));document.getElementById('countdown').textContent='距離出發還有 '+days+' 天 '+hours+' 小時'}
 updateCountdown();setInterval(updateCountdown,60000);
 </script>
 </body></html>
