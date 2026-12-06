@@ -30,6 +30,14 @@ h1{font-size:1.6rem;text-align:center;font-weight:normal}h2{font-size:1.2rem;mar
 .todo-list label{flex:1}
 footer{text-align:center;font-size:.85rem;opacity:.6;margin-top:28px}a{color:inherit}
 table{width:100%;border-collapse:collapse;font-size:.78rem}th,td{border:1.5px solid #3E3A39;padding:4px;text-align:left}
+.todo-note{font-size:.84rem;line-height:1.55;opacity:.78;margin:6px 0 12px}
+#todo h3{font-size:1rem;margin:18px 0 8px}
+#todo .todo-list li{line-height:1.5;font-size:.9rem}
+#todo input[type=checkbox]{flex:0 0 auto;margin-top:.32em;accent-color:#317759}
+#todo input:checked+label{text-decoration:line-through;opacity:.68}
+.todo-day{border:1px solid #3e3a3955;border-radius:10px;margin:7px 0;padding:0 10px}
+.todo-day summary{padding:10px 0;cursor:pointer;font-weight:650}
+.todo-day .todo-list{padding-top:2px}
 </style></head><body>
 <nav><a href="#home">首頁</a><a href="#flights">航班</a><a href="#hotels">住宿</a><a href="#itinerary">行程</a><a href="#todo">待辦</a></nav>
 <main>
@@ -81,23 +89,57 @@ Minami-ishidou-cho 1315-8, 長野</div>
 </div>
 <div id="days-root">載入詳細行程中…</div>
 </section>
-<section id="todo" class="card"><h2>出發前待辦</h2>
-<ul class="todo-list">
-<li><input type="checkbox" id="t1"><label for="t1">下載東京迪士尼 App 並加入門票</label></li>
-<li><input type="checkbox" id="t2"><label for="t2">確認 Peach 線上報到</label></li>
-<li><input type="checkbox" id="t3"><label for="t3">換日幣 / Suica・PASMO</label></li>
-<li><input type="checkbox" id="t4"><label for="t4">準備冬裝與溫泉用品</label></li>
-<li><input type="checkbox" id="t5"><label for="t5">確認各飯店入住時間</label></li>
-<li><input type="checkbox" id="t6"><label for="t6">下載離線地圖與翻譯 App</label></li>
-<li><input type="checkbox" id="t7"><label for="t7">準備伴手禮清單</label></li>
-<li><input type="checkbox" id="t8"><label for="t8">充電線、行動電源</label></li>
-<li><input type="checkbox" id="t9"><label for="t9">預約12/14戶隱觀光特急巴士（highwaybus.com）</label></li>
-<li><input type="checkbox" id="t10"><label for="t10">預訂 PokéPark KANTO 門票（12/16・全預約制）</label></li>
-<li><input type="checkbox" id="t11"><label for="t11">下載 PokéPark KANTO 官方 App（取號碼牌／看等候）</label></li>
-<li><input type="checkbox" id="t12"><label for="t12">預訂12/15 かがやき指定席（約11:12）</label></li>
-<li><input type="checkbox" id="t13"><label for="t13">購買 SNOW MONKEY PASS（長電版・12/13）</label></li>
-<li><input type="checkbox" id="t14"><label for="t14">備妥兩人護照正本及 JR 訂位資料，成田 T1 B1 護照讀取式指定席售票機 06:30 開放</label></li>
-</ul></section>
+<section id="todo" class="card"><h2>旅行待辦清單</h2>
+<p class="todo-note">時間以當地時間為準。勾選只記在目前的瀏覽器，不會跨裝置同步。</p>
+<h3>① 出發前</h3>
+<ul class="todo-list"><li><input type="checkbox" id="t14"><label for="t14">備妥兩人護照正本、JR 訂位資料；門票、住宿與回程航班資料離線存好。</label></li>
+<li><input type="checkbox" id="t2"><label for="t2">確認 Peach 報到方式與行李額度。去程 12/09 02:25 起飛，12/08 晚上就要到桃園機場。</label></li>
+<li><input type="checkbox" id="t3"><label for="t3">準備日圓現金、Suica／PASMO；手機交通卡先確認能使用。</label></li>
+<li><input type="checkbox" id="t4"><label for="t4">打包冬裝、帽子手套、雨具、防滑鞋和溫泉用品。</label></li>
+<li><input type="checkbox" id="t8"><label for="t8">打包充電線、充電器、行動電源；行動電源放隨身行李。</label></li>
+<li><input type="checkbox" id="t6"><label for="t6">下載離線地圖與翻譯 App，確認手機上網方式。</label></li>
+<li><input type="checkbox" id="t5"><label for="t5">核對各飯店入住／退房時間及寄放行李安排。</label></li>
+<li><input type="checkbox" id="t7"><label for="t7">整理伴手禮清單，標出要冷藏或當天吃的品項。</label></li>
+<li><input type="checkbox" id="t9"><label for="t9">確認 12/14 戶隱巴士去回程是否已訂；未訂就查空位。</label></li>
+<li><input type="checkbox" id="t12"><label for="t12">確認 12/15 11:12 かがやき指定席是否已訂；未訂就查空位。</label></li>
+<li><input type="checkbox" id="t10"><label for="t10">存好 12/16 PokéPark KANTO 兩張訓練家票的 QR；核對 12:00 森林時段。</label></li>
+<li><input type="checkbox" id="t11"><label for="t11">下載並登入 PokéPark KANTO App，將兩張票加進同一群組。</label></li>
+<li><input type="checkbox" id="t1"><label for="t1">下載並登入 Tokyo Disney Resort App，核對兩張門票可用；把鑽石馬蹄預約放在好找的位置。</label></li></ul>
+<h3>② 抵達日本後｜12/09 成田機場</h3>
+<ul class="todo-list"><li><input type="checkbox" id="arr-jr"><label for="arr-jr">成田 T1 入境後先到 B1 JR 站。護照讀取式售票機 06:30 開放，領東京廣域周遊券與指定席票時備妥護照及訂位資料。</label></li>
+<li><input type="checkbox" id="arr-nex"><label for="arr-nex">確認 07:37 N’EX 搭不搭得上；若來不及，先調整成田特急，再核對東京站 10:00 新幹線。</label></li>
+<li><input type="checkbox" id="arr-ic"><label for="arr-ic">確認手機網路、Suica／PASMO 餘額及日圓現金可用；必要時加值或換錢。</label></li></ul>
+<h3>③ 每天要做｜點日期展開</h3>
+<p class="todo-note">每天早上看天氣、交通與營業狀態；晚上確認隔天第一班車、門票和充電。</p>
+<details class="todo-day" open><summary>12/09・抵達成田 → 日光</summary><ul class="todo-list"><li><input type="checkbox" id="trip-day-0-0"><label for="trip-day-0-0">在宇都宮轉 JR 日光線前確認月台；日光站目標搭 17:05 巴士，備用 17:25。</label></li>
+<li><input type="checkbox" id="trip-day-0-1"><label for="trip-day-0-1">入住花庵前買晚餐和隔天早餐（住宿不含餐）。</label></li></ul></details>
+<details class="todo-day"><summary>12/10・日光</summary><ul class="todo-list"><li><input type="checkbox" id="trip-day-1-0"><label for="trip-day-1-0">出門前查山區積雪、巴士動態與步道；戰場原視路況取捨。</label></li>
+<li><input type="checkbox" id="trip-day-1-1"><label for="trip-day-1-1">確認湯元溫泉巴士券與回中禪寺溫泉的末班車。</label></li></ul></details>
+<details class="todo-day"><summary>12/11・輕井澤</summary><ul class="todo-list"><li><input type="checkbox" id="trip-day-2-0"><label for="trip-day-2-0">約 07:10 退房、趕 07:25 巴士。前一天先確認宇都宮原本只有 5 分鐘的轉乘；若尚未處理，確認可改的班次與大宮銜接。</label></li>
+<li><input type="checkbox" id="trip-day-2-1"><label for="trip-day-2-1">抵達輕井澤先寄放行李，再去榆樹街小鎮。</label></li></ul></details>
+<details class="todo-day"><summary>12/12・長野／松本</summary><ul class="todo-list"><li><input type="checkbox" id="trip-day-3-0"><label for="trip-day-3-0">搭 08:43 あさま去長野；先寄放行李，再搭 10:00 しなの。</label></li>
+<li><input type="checkbox" id="trip-day-3-1"><label for="trip-day-3-1">去松本城前確認光雕與返長野的末班車。</label></li></ul></details>
+<details class="todo-day"><summary>12/13・野猿公苑／小布施</summary><ul class="todo-list"><li><input type="checkbox" id="t13"><label for="t13">到長野電鐵站買長電版 SNOW MONKEY PASS；07:05 出發。</label></li>
+<li><input type="checkbox" id="trip-day-4-1"><label for="trip-day-4-1">湯田中 08:30 巴士趕不上就搭 09:12；先確認回程公車再往小布施。</label></li></ul></details>
+<details class="todo-day"><summary>12/14・戶隱</summary><ul class="todo-list"><li><input type="checkbox" id="trip-day-5-0"><label for="trip-day-5-0">出門前確認奧社參道開放與積雪，帶防滑裝備；確認去回程巴士的訂位和上車點。</label></li>
+<li><input type="checkbox" id="trip-day-5-1"><label for="trip-day-5-1">午餐先確認うずら家營業；沒開就改中社其他蕎麥店。</label></li></ul></details>
+<details class="todo-day"><summary>12/15・長野 → 東京</summary><ul class="todo-list"><li><input type="checkbox" id="trip-day-6-0"><label for="trip-day-6-0">退房前確認 11:12 かがやき的車票；到東京站先找八重洲北口。</label></li>
+<li><input type="checkbox" id="trip-day-6-1"><label for="trip-day-6-1">14:00 到岡田謹製あんバタ屋買限量紅豆奶油卷。</label></li></ul></details>
+<details class="todo-day"><summary>12/16・PokéPark KANTO</summary><ul class="todo-list"><li><input type="checkbox" id="trip-day-7-0"><label for="trip-day-7-0">帶兩人護照正本與門票 QR。10:45 用 App 分工搶見面小屋、商店（首選 14:45），再抽 14:00 室內秀。</label></li>
+<li><input type="checkbox" id="trip-day-7-1"><label for="trip-day-7-1">開園排精靈球徽章；11:45 還沒買到就先去 12:00 寶可夢森林。</label></li></ul></details>
+<details class="todo-day"><summary>12/17・東京迪士尼樂園</summary><ul class="todo-list"><li><input type="checkbox" id="trip-day-8-0"><label for="trip-day-8-0">入園開 App：My Plan → Standby Pass。先選 Jungle Carnival (Log Toss) 或 (Ball Roll)，再按 App 開放時間取 Adventureland Bazaar (capsule toys)。</label></li>
+<li><input type="checkbox" id="trip-day-8-1"><label for="trip-day-8-1">想看米奇秀或 D-Groovationz4，就在 App 用 Entry Request；若買 Big Pop 爆米花桶，取貨時間避開晚餐報到。</label></li>
+<li><input type="checkbox" id="trip-day-8-2"><label for="trip-day-8-2">鑽石馬蹄 17:35，最晚 16:50 到店報到；散場直接在西部樂園附近找 19:00 電光遊行的位置。</label></li></ul></details>
+<details class="todo-day"><summary>12/18・橫濱</summary><ul class="todo-list"><li><input type="checkbox" id="trip-day-9-0"><label for="trip-day-9-0">09:09 錦糸町搭 JR（備用 09:17）；高島屋買 ÉCHIRÉ、仙太郎，再到 LUMINE 買甜甜圈。老玉與半月奶油酥要保冷。</label></li>
+<li><input type="checkbox" id="trip-day-9-1"><label for="trip-day-9-1">烤草莓塔最晚 15:00 離開；15:40 到紅磚倉庫聖誕村黃色帳篷，兩人一起排。</label></li>
+<li><input type="checkbox" id="trip-day-9-2"><label for="trip-day-9-2">16:00 優先領 18:00 手環；沒領到就 17:00 再試 19:00。帶防風外套、折傘與市集門票用的現金。</label></li></ul></details>
+<details class="todo-day"><summary>12/19・高尾山</summary><ul class="todo-list"><li><input type="checkbox" id="trip-day-10-0"><label for="trip-day-10-0">09:00 先到 BAKE SHOP アンとルイ，再出發去高尾山。</label></li>
+<li><input type="checkbox" id="trip-day-10-1"><label for="trip-day-10-1">先看天氣和纜車／吊椅運行情況，建議 15:30 前開始下山。</label></li></ul></details>
+<details class="todo-day"><summary>12/20・自由之丘</summary><ul class="todo-list"><li><input type="checkbox" id="trip-day-11-0"><label for="trip-day-11-0">出門前確認想逛的店與晚餐營業時間。</label></li>
+<li><input type="checkbox" id="trip-day-11-1"><label for="trip-day-11-1">晚上回飯店先整理行李，確認隔天寄放及取行李時間。</label></li></ul></details>
+<details class="todo-day"><summary>12/21・東京 → 成田機場</summary><ul class="todo-list"><li><input type="checkbox" id="trip-day-12-0"><label for="trip-day-12-0">退房後安排寄放行李，逛完澄清白河、仙太郎、小網神社再回來取。</label></li>
+<li><input type="checkbox" id="trip-day-12-1"><label for="trip-day-12-1">出發前核對回程交通與 Peach 報到時間；22:05 從成田 T1 起飛，12/22 01:25 抵台。</label></li></ul></details>
+</section>
 <footer>2026 冬日日本行</footer></main>
 <script>
 Promise.all(Array.from({length:13},(_,i)=>fetch('days/day'+i+'.html').then(r=>r.ok?r.text():'').catch(()=>'')))
@@ -109,5 +151,20 @@ Promise.all(Array.from({length:13},(_,i)=>fetch('days/day'+i+'.html').then(r=>r.
 });
 function updateCountdown(){const t=new Date('2026-12-09T02:25:00+08:00');const n=new Date();const d=t-n;if(d<=0){document.getElementById('countdown').textContent='旅程進行中';return}const days=Math.floor(d/(1000*60*60*24));const hours=Math.floor((d%(1000*60*60*24))/(1000*60*60));document.getElementById('countdown').textContent='距離出發還有 '+days+' 天 '+hours+' 小時'}
 updateCountdown();setInterval(updateCountdown,60000);
+
+// Save only this browser's checkmarks, without using an account or server.
+(function () {
+  var prefix = 'japan-trip-2026.todo.';
+  document.querySelectorAll('#todo input[type="checkbox"]').forEach(function (box) {
+    var key = prefix + box.id;
+    try { box.checked = localStorage.getItem(key) === '1'; } catch (_) {}
+    box.addEventListener('change', function () {
+      try {
+        if (box.checked) localStorage.setItem(key, '1');
+        else localStorage.removeItem(key);
+      } catch (_) {}
+    });
+  });
+})();
 </script>
 </body></html>
