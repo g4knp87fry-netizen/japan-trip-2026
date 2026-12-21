@@ -139,7 +139,7 @@ Minami-ishidou-cho 1315-8, 長野</div>
 <li><input type="checkbox" id="trip-day-10-3"><label for="trip-day-10-3">吃完 YUMMY 再看新宿南口燈飾：高島屋 Times Square、Suica 企鵝廣場、Southern Terrace；看完搭 JR 回錦糸町。</label></li></ul></details>
 <details class="todo-day"><summary>12/20・自由之丘／麻布十番／濱離宮</summary><ul class="todo-list"><li><input type="checkbox" id="trip-day-11-0"><label for="trip-day-11-0">出門前開好兩封確認信：16:30 PIZZA STRADA 訂位、19:00–19:30 teamLab 濱離宮電子票；展覽請從大手門入場。</label></li>
 <li><input type="checkbox" id="trip-day-11-1"><label for="trip-day-11-1">晚上回飯店先整理行李，確認隔天寄放及取行李時間。</label></li></ul></details>
-<details class="todo-day"><summary>12/21・東京 → 成田機場</summary><ul class="todo-list"><li><input type="checkbox" id="trip-day-12-0"><label for="trip-day-12-0">退房後安排寄放行李，逛完澄清白河、仙太郎、小網神社再回來取。</label></li>
+<details class="todo-day"><summary>12/21・東京 → 成田機場</summary><ul class="todo-list"><li><input type="checkbox" id="trip-day-12-0"><label for="trip-day-12-0">退房後寄放行李；清澄白河喝咖啡、人形町買人形燒後參拜，再到秋葉原。傍晚回錦糸町取行李。</label></li>
 <li><input type="checkbox" id="trip-day-12-1"><label for="trip-day-12-1">出發前核對回程交通與 Peach 報到時間；22:05 從成田 T1 起飛，12/22 01:25 抵台。</label></li></ul></details>
 </section>
 <footer>2026 冬日日本行</footer></main>
@@ -148,7 +148,13 @@ Promise.all(Array.from({length:13},(_,i)=>fetch('days/day'+i+'.html').then(r=>r.
 .then(htmls=>{
   var root=document.getElementById('days-root');
   var html=htmls.join('');
-  if(root && html.replace(/\s/g,'')) root.outerHTML=html;
+  if(root && html.replace(/\s/g,'')) {
+    root.outerHTML=html;
+    if(location.hash==='#day-12') {
+      document.getElementById('d12').checked=true;
+      document.getElementById('itinerary').scrollIntoView();
+    }
+  }
   else if(root) root.innerHTML='<p>部分行程暫未載入，請重新整理頁面。</p>';
 });
 function updateCountdown(){const t=new Date('2026-12-09T02:25:00+08:00');const n=new Date();const d=t-n;if(d<=0){document.getElementById('countdown').textContent='旅程進行中';return}const days=Math.floor(d/(1000*60*60*24));const hours=Math.floor((d%(1000*60*60*24))/(1000*60*60));document.getElementById('countdown').textContent='距離出發還有 '+days+' 天 '+hours+' 小時'}
